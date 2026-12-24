@@ -119,4 +119,8 @@ html[lang=en] .calendar-grid{direction:ltr}
 .gallery-link{margin-top:2px}
 @media(max-width:380px){.qr-row{gap:10px;padding:10px}.qr-frame svg{width:90px;height:90px}.map-action-prominent{font-size:12px}}
 @media(max-width:600px){.header .brand-mark{display:none}.header .brand{gap:0}}
+.calendar-footer{display:flex;align-items:center;justify-content:space-between;gap:18px;padding-block:16px 28px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+.calendar-footer .calendar-trigger{width:auto;min-width:130px;padding-inline:14px;gap:9px;background:#176b52;border-color:#176b52;color:white}
+.calendar-footer .calendar-trigger:hover{background:#12563f;border-color:#12563f;color:white}
+@media(max-width:520px){.calendar-footer{align-items:flex-start;flex-direction:column;gap:10px}.calendar-footer .calendar-trigger{min-height:42px}}
 @media(prefers-reduced-motion:reduce){.map-action{transition:none}.map-action:hover{transform:none}}

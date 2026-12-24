@@ -45,7 +45,7 @@ export function TravelCalendar({lang,onBook}:{lang:Lang; onBook:(id:number,start
   const dayNames=fa?['ش','ی','د','س','چ','پ','ج']:['Sa','Su','Mo','Tu','We','Th','Fr']
   const upcoming=workshops.filter(w=>w.date>=selected)
   return <>
-    <button className="icon-btn calendar-trigger" title={t('تقویم سفر','Travel calendar')} aria-label={t('تقویم سفر','Travel calendar')} onClick={()=>setOpen(true)}><CalendarDays size={20}/></button>
+    <button className="icon-btn calendar-trigger" title={t('تقویم سفر','Travel calendar')} aria-label={t('تقویم سفر','Travel calendar')} onClick={()=>setOpen(true)}><CalendarDays size={19}/><span>{t('تقویم سفر','Travel calendar')}</span></button>
     <Modal open={open} onCancel={()=>setOpen(false)} footer={null} centered width={820} title={t('تقویم سفر تالش','Talesh travel calendar')} className="travel-modal">
       <div className="travel-filters" aria-label={t('فیلتر تقویم','Calendar filters')}>
         {([['all',t('همه','All')],['workshops',t('کارگاه‌ها','Workshops')],['stays',t('اقامتگاه‌ها','Stays')]] as const).map(([key,label])=><button key={key} className={filter===key?'chosen':''} onClick={()=>setFilter(key)}>{label}</button>)}

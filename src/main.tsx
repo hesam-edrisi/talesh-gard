@@ -1,14 +1,14 @@
 'use client'
 import React, { useEffect, useState } from 'react'
 import { ConfigProvider, Modal, Button, Drawer, theme } from 'antd'
-import { Compass, Phone, Menu, MapPin, ArrowUpRight, ArrowLeft, ArrowRight, ChevronLeft, ChevronRight, Route, Camera, Landmark, Palette, BedDouble, Trees, BriefcaseBusiness, Hand, Utensils, Footprints } from 'lucide-react'
+import { Compass, Phone, Menu, MapPin, ArrowUpRight, ArrowLeft, ArrowRight, ChevronLeft, ChevronRight, Route, Camera, Landmark, Palette, BedDouble, Trees, BriefcaseBusiness, Hand, Utensils, Footprints, Languages } from 'lucide-react'
 import { QRCodeSVG } from 'qrcode.react'
 import { assetPath, labels, places, type Lang, type Place, type Category } from './data'
 import { BookingSection } from './booking'
 import { Contact } from './contact'
 import { TravelCalendar } from './travel-calendar'
 import { WeatherBadge } from './weather'
-import { ThemeIcon, LanguageIcon } from './header-icons'
+import { ThemeIcon } from './header-icons'
 
 const mapsUrl = (query: string) => 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(query)
 function MapAction({ destination, lang, prominent = false }: { destination: string; lang: Lang; prominent?: boolean }) {
@@ -96,8 +96,7 @@ export default function App() {
           <div className="header-actions">
             <WeatherBadge lang={lang}/>
             <button className={'icon-btn theme-btn '+(dark?'theme-night':'theme-day')} title={t.theme} aria-label={t.theme} aria-pressed={dark} onClick={() => setDark(!dark)}><ThemeIcon dark={dark}/></button>
-            <button className="icon-btn language-toggle" title={rtl?'Switch to English':'تغییر زبان به فارسی'} aria-label={rtl?'Switch to English':'تغییر زبان به فارسی'} onClick={()=>setLang(l=>l==='fa'?'en':'fa')}><LanguageIcon/></button>
-            <TravelCalendar lang={lang} onBook={(id,start,end,guests)=>{setBookingTarget({id,start,end,guests,version:Date.now()});navigate('booking')}}/>
+            <button className="icon-btn language-toggle" title={rtl?'Switch to English':'تغییر زبان به فارسی'} aria-label={rtl?'Switch to English':'تغییر زبان به فارسی'} onClick={()=>setLang(l=>l==='fa'?'en':'fa')}><Languages size={22} strokeWidth={1.8}/></button>
             <button className="contact-btn" aria-label={t.contact} onClick={() => navigate('contact')}><Phone size={16}/><span>{t.contact}</span></button>
             <button className="icon-btn mobile-menu" aria-label={t.menu} onClick={() => setDrawer(true)}><Menu size={22}/></button>
           </div>
@@ -194,6 +193,7 @@ export default function App() {
         <section className="invest section-shell" id="invest"><div className="invest-icon"><BriefcaseBusiness size={28}/></div><div><h2>{t.investTitle}</h2><p>{t.investText}</p></div><a className="primary-btn" href={'tel:' + phone}><Phone size={18}/>{t.call}</a></section>
       </main>
       <Contact lang={lang} phone={phone} youtube={youtube} telegram={telegram} onCredits={() => setCredits(true)}/>
+      <div className="calendar-footer section-shell"><span>{rtl ? 'برای دیدن رویدادها و اقامتگاه‌ها، تقویم سفر را باز کنید.' : 'Open the travel calendar to explore events and available stays.'}</span><TravelCalendar lang={lang} onBook={(id,start,end,guests)=>{setBookingTarget({id,start,end,guests,version:Date.now()});navigate('booking')}}/></div>
       <Drawer title={t.menu} placement={rtl ? 'right' : 'left'} open={drawer} onClose={() => setDrawer(false)}>
         <div className="drawer-nav">{nav.map(n => <button key={n.label} onClick={() => navigate(n.id, n.category)}>{n.label}</button>)}<button onClick={() => navigate('contact')}>{t.contact}</button></div>
       </Drawer>

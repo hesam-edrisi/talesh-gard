@@ -2,7 +2,7 @@ import React, { useId } from 'react'
 
 export function ThemeIcon({dark}:{dark:boolean}) {
   return <svg className="theme-art" viewBox="0 0 32 32" aria-hidden="true">
-    {dark ? <g fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round"><path d="M19 4.5A11.5 11.5 0 1 0 27.5 21 10.5 10.5 0 0 1 19 4.5Z"/></g> :
+    {dark ? <path fill="currentColor" d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6.5 6.5 0 0 0 8.268 8.268c.344-.215.825-.003.803.401"/> :
       <g fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><circle cx="16" cy="16" r="6"/>
         {Array.from({length:8},(_,i)=><path key={i} d="M16 3.5v3" transform={'rotate('+i*45+' 16 16)'}/>)}
       </g>}
