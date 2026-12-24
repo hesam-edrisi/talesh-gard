@@ -2,7 +2,7 @@ export type Lang = 'fa' | 'en'
 export type Category = 'nature' | 'history' | 'culture' | 'stay'
 export type Place = {
   id: string; category: Category; name: Record<Lang, string>;
-  description: Record<Lang, string>; image: string; map: string; credit: string; website?: string
+  description: Record<Lang, string>; image: string; map?: string; credit: string; website?: string
 }
 export const assetPath = (path: string) => `${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}${path}`
 export const places: Place[] = [
@@ -20,7 +20,7 @@ export const places: Place[] = [
     image: assetPath('/images/marian-bath-real.jpg'), map: 'Marian historic bath house Talesh Iran', credit: 'Marian Bath House.jpg' },
   { id: 'village', category: 'culture', name: { fa: 'زندگی و فرهنگ تالشی', en: 'Taleshi Village Life' },
     description: { fa: 'از زبان و موسیقی تالشی تا بافته‌های پشمی و سبدبافی، هنر محلی پیوندی زنده با زندگی مردم دارد.', en: 'Taleshi language, music, wool weaving and basketry connect local art with everyday life.' },
-    image: assetPath('/images/hill11.jpg'), map: 'Subatan Talesh village Gilan Iran', credit: 'Moh.m (11).jpg' },
+    image: assetPath('/images/hill11.jpg'), credit: 'Moh.m (11).jpg' },
   { id: 'stay', category: 'stay', name: { fa: 'اقامت در ییلاقات تالش', en: 'Highland Stays' },
     description: { fa: 'برای یافتن اقامتگاه‌های بوم‌گردی و خانه‌های محلی در نزدیکی سوباتان، نقشه را ببینید و پیش از سفر هماهنگ کنید.', en: 'Explore local guesthouses near Subatan on the map and confirm availability before travelling.' },
     image: assetPath('/images/subatan2.jpg'), map: 'Ecolodge guesthouse Subatan Talesh Iran', credit: '000سوباتان2.jpg' },

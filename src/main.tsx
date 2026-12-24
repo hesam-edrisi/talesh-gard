@@ -134,7 +134,7 @@ export default function App() {
           <div className="cards grid">
             {places.filter(p => filter === 'all' || p.category === filter).map(p => <article className="place-card" key={p.id}>
               <button className="card-image" onClick={() => setSelected(p)} aria-label={p.name[lang]}><img src={p.image} alt={p.name[lang]} loading="lazy"/><span className="category-tag">{categories.find(c => c.key === p.category)?.label}</span></button>
-              <div className="card-body"><h3>{p.name[lang]}</h3><p>{p.description[lang]}</p><div className="card-actions"><button className="detail-link" onClick={() => setSelected(p)}>{t.details}<Arrow size={16}/></button><MapAction destination={p.map} lang={lang}/></div></div>
+              <div className="card-body"><h3>{p.name[lang]}</h3><p>{p.description[lang]}</p><div className="card-actions"><button className="detail-link" onClick={() => setSelected(p)}>{t.details}<Arrow size={16}/></button>{p.map && <MapAction destination={p.map} lang={lang}/>}</div></div>
             </article>)}
           </div>
         </section>
@@ -198,7 +198,7 @@ export default function App() {
         <div className="drawer-nav">{nav.map(n => <button key={n.label} onClick={() => navigate(n.id, n.category)}>{n.label}</button>)}<button onClick={() => navigate('contact')}>{t.contact}</button></div>
       </Drawer>
       <Modal open={!!selected} title={selected?.name[lang]} onCancel={() => setSelected(null)} footer={null} centered width={560}>
-        {selected && <div className="place-modal"><img src={selected.image} alt={selected.category === 'stay' ? t.location : selected.name[lang]}/>{selected.category === 'stay' && <small>{rtl ? 'تصویر نمایی از منطقه است.' : 'Image shows the surrounding region.'}</small>}{selected.id === 'bath' && <small>{rtl ? 'نور و کادر عکس اصلاح شده است.' : 'Photo adjusted for light and framing.'} · <a href="https://commons.wikimedia.org/wiki/File:Marian_Bath_House.jpg" target="_blank" rel="noreferrer">M.Aqarabi · CC BY-SA 4.0</a></small>}<p>{selected.description[lang]}</p>{selected.id === 'bath' && <a className="detail-link gallery-link" href="https://vilayar.com/places/maryan-historic-bath" target="_blank" rel="noreferrer"><Camera size={16}/>{rtl ? 'تصاویر بیشتر در ویلایار' : 'More photos on Vilayar'}<ArrowUpRight size={14}/></a>}<div className="qr-row"><span className="qr-frame"><QRCodeSVG value={mapsUrl(selected.map)} size={108} bgColor="#ffffff" fgColor="#102d23" marginSize={4} title={t.qr}/></span><div><b>{t.qr}</b><MapAction destination={selected.map} lang={lang} prominent/></div></div>{selected.website && <a className="detail-link listing-link" href={selected.website} target="_blank" rel="noreferrer">{selected.id === 'blue-house' ? <bdi dir="ltr">@talesh.garden</bdi> : rtl ? 'مشاهده اطلاعات اقامتگاه' : 'View accommodation listing'} <ArrowUpRight size={16}/></a>}</div>}
+        {selected && <div className="place-modal"><img src={selected.image} alt={selected.category === 'stay' ? t.location : selected.name[lang]}/>{selected.category === 'stay' && <small>{rtl ? 'تصویر نمایی از منطقه است.' : 'Image shows the surrounding region.'}</small>}{selected.id === 'bath' && <small>{rtl ? 'نور و کادر عکس اصلاح شده است.' : 'Photo adjusted for light and framing.'} · <a href="https://commons.wikimedia.org/wiki/File:Marian_Bath_House.jpg" target="_blank" rel="noreferrer">M.Aqarabi · CC BY-SA 4.0</a></small>}<p>{selected.description[lang]}</p>{selected.id === 'bath' && <a className="detail-link gallery-link" href="https://vilayar.com/places/maryan-historic-bath" target="_blank" rel="noreferrer"><Camera size={16}/>{rtl ? 'تصاویر بیشتر در ویلایار' : 'More photos on Vilayar'}<ArrowUpRight size={14}/></a>}{selected.map && <div className="qr-row"><span className="qr-frame"><QRCodeSVG value={mapsUrl(selected.map)} size={108} bgColor="#ffffff" fgColor="#102d23" marginSize={4} title={t.qr}/></span><div><b>{t.qr}</b><MapAction destination={selected.map} lang={lang} prominent/></div></div>}{selected.website && <a className="detail-link listing-link" href={selected.website} target="_blank" rel="noreferrer">{selected.id === 'blue-house' ? <bdi dir="ltr">@talesh.garden</bdi> : rtl ? 'مشاهده اطلاعات اقامتگاه' : 'View accommodation listing'} <ArrowUpRight size={16}/></a>}</div>}
       </Modal>
       <Modal open={credits} title={t.credits} onCancel={() => setCredits(false)} footer={null}>
         <div className="credits-list">{Object.entries(photoCredits).map(([file, info]) => <div key={file}><a href={'https://commons.wikimedia.org/wiki/File:' + encodeURIComponent(file)} target="_blank" rel="noreferrer">{info.author} · {file} <ArrowUpRight size={14}/></a><a className="license-link" href={'https://creativecommons.org/licenses/' + info.license + '/'} target="_blank" rel="noreferrer">CC {info.license.toUpperCase()}</a></div>)}</div>
@@ -206,5 +206,7 @@ export default function App() {
     </div>
   </ConfigProvider>
 }
+
+
 
 
