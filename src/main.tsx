@@ -63,6 +63,11 @@ export default function App() {
     localStorage.setItem('language', lang)
     localStorage.setItem('theme', dark ? 'dark' : 'light')
   }, [lang, dark, rtl])
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const timer = window.setInterval(() => setSlide(current => (current + 1) % slides.length), 5500)
+    return () => window.clearInterval(timer)
+  }, [slide])
   const categories: { key: Category | 'all'; label: string; icon: typeof Compass }[] = [
     { key: 'all', label: t.all, icon: Compass }, { key: 'nature', label: t.nature, icon: Trees },
     { key: 'history', label: t.history, icon: Landmark }, { key: 'culture', label: t.culture, icon: Palette },
@@ -105,6 +110,7 @@ export default function App() {
       <main>
         <section className="hero-wrap" aria-label={t.slides}>
           <div className="hero" style={{ backgroundImage: `linear-gradient(${rtl ? '270deg' : '90deg'}, rgba(10,35,28,.83) 0%, rgba(14,42,32,.49) 36%, rgba(15,40,31,.08) 75%), linear-gradient(0deg,rgba(9,26,19,.40),transparent 40%), url("${slides[slide].image}")` }}>
+            <div className="story-progress" aria-hidden="true">{slides.map((item, i) => <span key={item.place} className="story-progress-track"><i className={i < slide ? 'story-progress-done' : i === slide ? 'story-progress-active' : ''}/></span>)}</div>
             <div className="hero-content">
               <div className="eyebrow hero-eyebrow"><span className="tiny-line"/>{t.heroTag}</div>
               <h1>{t.heroTitle}</h1>
