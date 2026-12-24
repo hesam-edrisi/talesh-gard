@@ -9,8 +9,9 @@ export default defineConfig(async ({ mode, command, isPreview }) => {
   let middleware: Connect.NextHandleFunction | undefined
   if (env.DATABASE_URL) {
     Object.assign(process.env, env)
-    // @ts-ignore The backend is intentionally excluded from the frontend-only Pages repository.
-    middleware = (await import('./backend/app')).app
+    // Keep the backend optional so the frontend-only Pages checkout can still type-check.
+    const backendModule = './backend/app'
+    middleware = (await import(backendModule)).app
   } else if (env.LEGACY_SQLITE === 'true') {
     // @ts-expect-error Legacy SQLite fallback is retained for existing local installations.
     const { createApi } = await import('./server/api.mjs')
