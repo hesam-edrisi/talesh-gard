@@ -112,6 +112,8 @@ html[lang=en] .calendar-grid{direction:ltr}
 .map-action-icon{display:grid;place-items:center;width:27px;height:27px;flex:none;border-radius:8px;background:var(--soft);color:var(--green)}
 .map-action-external{opacity:.7;flex:none}
 .map-action-prominent{background:#176447;color:white;border-color:#176447;padding:6px 12px;min-height:42px}
+.qr-row .map-action svg{width:17px;height:17px}
+.map-action-prominent{white-space:nowrap}
 .map-action-prominent .map-action-icon{background:#ffffff24;color:white}
 .map-action-prominent:hover{background:#10523a;color:white;border-color:#10523a}
 .qr-row{margin-top:18px;align-items:center}
