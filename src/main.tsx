@@ -1,16 +1,14 @@
+'use client'
 import React, { useEffect, useState } from 'react'
-import { createRoot } from 'react-dom/client'
 import { ConfigProvider, Modal, Button, Drawer, theme } from 'antd'
 import { Compass, Phone, Menu, MapPin, ArrowUpRight, ArrowLeft, ArrowRight, ChevronLeft, ChevronRight, Route, Camera, Landmark, Palette, BedDouble, Trees, BriefcaseBusiness, Hand, Utensils, Footprints } from 'lucide-react'
 import { QRCodeSVG } from 'qrcode.react'
-import { labels, places, type Lang, type Place, type Category } from './data'
-import { Admin, BookingSection } from './booking'
+import { assetPath, labels, places, type Lang, type Place, type Category } from './data'
+import { BookingSection } from './booking'
 import { Contact } from './contact'
 import { TravelCalendar } from './travel-calendar'
 import { WeatherBadge } from './weather'
 import { ThemeIcon, LanguageIcon } from './header-icons'
-import './style.css'
-import './contact.css'
 
 const mapsUrl = (query: string) => 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(query)
 function MapAction({ destination, lang, prominent = false }: { destination: string; lang: Lang; prominent?: boolean }) {
@@ -31,16 +29,16 @@ const photoCredits: Record<string, { author: string; license: string }> = {
   'Gilan - Talesh - panoramio.jpg': { author: 'Alireza Javaheri', license: 'by/3.0' },
 }
 const slides = [
-  { image: '/images/hill13.jpg', place: 'subatan', credit: 'Moh.m (13).jpg' },
-  { image: '/images/talesh.jpg', place: 'talesh', credit: 'Alireza Javaheri' },
-  { image: '/images/gisoom-green.jpg', place: 'gisoom', credit: 'Far-gh' },
+  { image: assetPath('/images/hill13.jpg'), place: 'subatan', credit: 'Moh.m (13).jpg' },
+  { image: assetPath('/images/talesh.jpg'), place: 'talesh', credit: 'Alireza Javaheri' },
+  { image: assetPath('/images/gisoom-green.jpg'), place: 'gisoom', credit: 'Far-gh' },
 ]
 function Mark() {
   return <span className="brand-mark" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><path d="M5 31 17 13l8 12 5-8 13 19M8 35c9-4 19-4 32 1M13 29l5-7 5 6" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/><circle cx="34" cy="10" r="3" fill="currentColor"/></svg></span>
 }
-function App() {
-  const [lang, setLang] = useState<Lang>(() => localStorage.getItem('language') === 'en' ? 'en' : 'fa')
-  const [dark, setDark] = useState(() => localStorage.getItem('theme') === 'dark')
+export default function App() {
+  const [lang, setLang] = useState<Lang>('fa')
+  const [dark, setDark] = useState(false)
   const [slide, setSlide] = useState(0)
   const [filter, setFilter] = useState<Category | 'all'>('all')
   const [selected, setSelected] = useState<Place | null>(null)
@@ -54,6 +52,8 @@ function App() {
   const rtl = lang === 'fa'
   const Arrow = rtl ? ArrowLeft : ArrowRight
   useEffect(() => {
+    setLang(localStorage.getItem('language') === 'en' ? 'en' : 'fa')
+    setDark(localStorage.getItem('theme') === 'dark')
     fetch('/api/public').then(r => r.json()).then(d => { setYoutube(d.youtube || ''); setTelegram(d.telegram || '') }).catch(() => {})
   }, [])
   useEffect(() => {
@@ -140,7 +140,7 @@ function App() {
           </div>
         </section>
         <section className="story section-shell" id="history">
-          <img src="/images/lisar-castle-real.jpg" alt={places[2].name[lang]} loading="lazy"/>
+          <img src={assetPath('/images/lisar-castle-real.jpg')} alt={places[2].name[lang]} loading="lazy"/>
           <div><div className="eyebrow section-eyebrow"><span className="tiny-line"/>{t.history}</div><h2>{t.historyTitle}</h2><p>{t.historyText}</p>
             <p>{rtl ? 'هشتپر در سده نوزدهم محل اقامت خان‌های کرگان‌رود بود. در دوره رضاشاه، با شکل‌گیری تقسیمات اداری تازه، هشتپر به مرکز شهرستان طوالش تبدیل شد.' : 'In the 19th century, Hashtpar was the residence of the Karganrud khans. During Reza Shah’s reign, it became the administrative centre of Talesh county.'}</p>
             <a className="detail-link" href="https://www.iranicaonline.org/articles/hastpar/" target="_blank" rel="noreferrer">{rtl ? 'منبع تاریخچه' : 'Historical source'} <ArrowUpRight size={15}/></a>
@@ -176,7 +176,7 @@ function App() {
               ['Guided village walk', 'Explore rural landscapes and local traditions on a guided walk.']
             ]).map(([title, description], i) => {
               const Icon = [Hand, Utensils, Footprints][i]
-              const photo = ['/images/talysh-portrait.jpg', '/images/local-food-spread.jpg', '/images/asalem-walk.jpg'][i]
+              const photo = [assetPath('/images/talysh-portrait.jpg'), assetPath('/images/local-food-spread.jpg'), assetPath('/images/asalem-walk.jpg')][i]
               const source = ['Talysh girl from Tulu village of Astara.jpg', 'Zeytoon Parvardeh, Kashk-e Bademjan, Borani Bademjan, and Mirza Ghasemi with Lavash Bread.jpg', 'Asalem to Khalkhal road - panoramio.jpg'][i]
               const author = ['Unknown · Public domain', 'Darafsh · CC BY-SA 4.0', 'Farid Atar · CC BY 3.0'][i]
               return <article className="workshop-card" key={title}>
@@ -206,5 +206,5 @@ function App() {
     </div>
   </ConfigProvider>
 }
-createRoot(document.getElementById('root')!).render(window.location.pathname.replace(/\/$/, '') === '/manage' ? <Admin/> : <App/>)
+
 

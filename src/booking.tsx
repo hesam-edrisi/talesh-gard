@@ -1,3 +1,4 @@
+'use client'
 import React, { useEffect, useState } from 'react'
 import { Button, Input, Select, Alert, Switch, Table } from 'antd'
 import { CalendarDays, ShieldCheck, LogOut, Play } from 'lucide-react'
@@ -46,12 +47,13 @@ export function BookingSection({ lang, target }: { lang: Lang; target?: {id:numb
   const [telegram, setTelegram] = useState('')
   const [copied, setCopied] = useState(false)
   const [revision,setRevision] = useState(0)
+  const [paymentResult, setPaymentResult] = useState<string | null>(null)
   useEffect(()=>{
     if (target) {setRoom(target.id);setForm(f=>({...f,start:target.start,end:target.end,guests:target.guests}));setMessage('')}
   },[target])
   const t = (fa: string, en: string) => tr(lang, fa, en)
   useEffect(() => { api<PublicData>('public').then(d => {setRooms(d.rooms); setPaymentMode(d.paymentMode || 'off'); setTelegram(d.telegram || '')}).catch(() => setMessage('network')).finally(() => setLoaded(true)) }, [])
-  const paymentResult = new URLSearchParams(window.location.search).get('payment')
+  useEffect(() => { setPaymentResult(new URLSearchParams(window.location.search).get('payment')) }, [])
   async function submit(e: React.FormEvent) {
     e.preventDefault(); setMessage(''); setCode(''); setReceipt(null); setCopied(false); setBusy(true)
     try {

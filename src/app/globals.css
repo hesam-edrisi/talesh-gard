@@ -1,0 +1,6 @@
+@import "tailwindcss";
+@import "antd/dist/reset.css";
+@import "../style.css";
+@import "../contact.css";
+
+html, body { font-family: var(--font-vazirmatn), Arial, sans-serif; }

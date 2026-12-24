@@ -1,6 +1,6 @@
 @import "tailwindcss";
-@font-face{font-family:Vazirmatn;src:url('/fonts/vazirmatn.ttf') format('truetype');font-weight:100 900;font-display:swap}
-:root{font-family:Vazirmatn,Arial,sans-serif;color:#192c24;background:#F5F5F7;--bg:#F5F5F7;--surface:#fff;--ink:#192c24;--muted:#66746b;--green:#176b52;--line:#dedfe3;--soft:#e9efe9;scroll-behavior:smooth}
+
+:root{font-family:var(--font-vazirmatn),Arial,sans-serif;color:#192c24;background:#F5F5F7;--bg:#F5F5F7;--surface:#fff;--ink:#192c24;--muted:#66746b;--green:#176b52;--line:#dedfe3;--soft:#e9efe9;scroll-behavior:smooth}
 :root[data-theme=dark]{--bg:#111c17;--surface:#1b2921;--ink:#edf3e9;--muted:#a9b7aa;--green:#8ed2aa;--line:#34463a;--soft:#263b2d;color:var(--ink);background:var(--bg)}
 *{box-sizing:border-box}body{margin:0;min-width:320px}button,a{font:inherit}button{cursor:pointer}a{color:inherit;text-decoration:none}button:focus-visible,a:focus-visible{outline:3px solid #d2a54e;outline-offset:3px}
 .site{background:var(--bg);color:var(--ink);min-height:100vh}
