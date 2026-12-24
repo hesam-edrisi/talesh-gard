@@ -52,7 +52,7 @@ export function BookingSection({ lang, target }: { lang: Lang; target?: {id:numb
     if (target) {setRoom(target.id);setForm(f=>({...f,start:target.start,end:target.end,guests:target.guests}));setMessage('')}
   },[target])
   const t = (fa: string, en: string) => tr(lang, fa, en)
-  useEffect(() => { api<PublicData>('public').then(d => {setRooms(d.rooms); setPaymentMode(d.paymentMode || 'off'); setTelegram(d.telegram || '')}).catch(() => setMessage('network')).finally(() => setLoaded(true)) }, [])
+  useEffect(() => { api<PublicData>('public').then(d => {setRooms(d.rooms); setPaymentMode(d.paymentMode || 'off'); setTelegram(d.telegram || '')}).catch(() => {}).finally(() => setLoaded(true)) }, [])
   useEffect(() => { setPaymentResult(new URLSearchParams(window.location.search).get('payment')) }, [])
   async function submit(e: React.FormEvent) {
     e.preventDefault(); setMessage(''); setCode(''); setReceipt(null); setCopied(false); setBusy(true)
