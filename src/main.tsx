@@ -47,14 +47,14 @@ export default function App() {
   const [credits, setCredits] = useState(false)
   const [active, setActive] = useState('home')
   const [youtube, setYoutube] = useState('')
-  const [telegram, setTelegram] = useState('')
+  const [telegram, setTelegram] = useState('https://t.me/HesamEdrisi')
   const t = labels[lang]
   const rtl = lang === 'fa'
   const Arrow = rtl ? ArrowLeft : ArrowRight
   useEffect(() => {
     setLang(localStorage.getItem('language') === 'en' ? 'en' : 'fa')
     setDark(localStorage.getItem('theme') === 'dark')
-    fetch('/api/public').then(r => r.json()).then(d => { setYoutube(d.youtube || ''); setTelegram(d.telegram || '') }).catch(() => {})
+    fetch('/api/public').then(r => r.json()).then(d => { setYoutube(d.youtube || ''); setTelegram(d.telegram || 'https://t.me/HesamEdrisi') }).catch(() => {})
   }, [])
   useEffect(() => {
     document.documentElement.lang = lang
