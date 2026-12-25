@@ -128,3 +128,21 @@ html[lang=en] .calendar-grid{direction:ltr}
 @media(prefers-reduced-motion:reduce){.map-action{transition:none}.map-action:hover{transform:none}}
 .story .detail-link{display:inline-flex;align-items:center;gap:8px;margin:8px 12px 12px 0;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--green);font-weight:700}
 .story .detail-link:hover{background:var(--soft);border-color:var(--green)}
+.header{position:fixed;top:0;inset-inline:0;background:linear-gradient(180deg,rgba(10,28,22,.48),rgba(10,28,22,.08) 82%,transparent);border:0;box-shadow:none;transition:background .24s ease,border-color .24s ease,box-shadow .24s ease}
+.header-actions{gap:14px}
+.header .icon-btn,.header .weather,.header .contact-btn{height:42px;border:0!important;border-radius:10px;background:transparent!important;box-shadow:none!important;color:#fff!important}
+.header .icon-btn{width:42px;padding:0}
+.header .contact-btn{padding:0 8px}
+.header .weather-live{min-width:0;width:auto;padding:0 3px;gap:5px}
+.header .icon-btn:hover,.header .contact-btn:hover,.header .weather-live:hover{background:#ffffff1c!important;box-shadow:none!important}
+.header-scrolled{background:var(--surface);border-bottom:1px solid var(--line);box-shadow:0 5px 20px #10231b0c}
+.header-scrolled .brand{color:var(--ink);text-shadow:none}
+.header-scrolled .brand small{color:var(--muted)}
+.header-scrolled .desktop-nav button{color:var(--muted);text-shadow:none}
+.header-scrolled .desktop-nav button:hover,.header-scrolled .desktop-nav button.active{color:var(--green)}
+.header-scrolled .desktop-nav .active:after{background:var(--green)}
+.header-scrolled .icon-btn,.header-scrolled .weather,.header-scrolled .contact-btn{color:var(--ink)!important}
+.header-scrolled .icon-btn:hover,.header-scrolled .contact-btn:hover,.header-scrolled .weather-live:hover{background:var(--soft)!important}
+main section[id],#contact{scroll-margin-top:92px}
+@media(max-width:600px){.header-actions{gap:9px}.header .icon-btn,.header .weather,.header .contact-btn{height:38px}.header .icon-btn{width:36px}}
+@media(prefers-reduced-motion:reduce){.header{transition:none}}

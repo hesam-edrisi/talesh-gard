@@ -39,6 +39,7 @@ function Mark() {
 export default function App() {
   const [lang, setLang] = useState<Lang>('fa')
   const [dark, setDark] = useState(false)
+  const [headerScrolled, setHeaderScrolled] = useState(false)
   const [slide, setSlide] = useState(0)
   const [filter, setFilter] = useState<Category | 'all'>('all')
   const [selected, setSelected] = useState<Place | null>(null)
@@ -68,6 +69,12 @@ export default function App() {
     const timer = window.setInterval(() => setSlide(current => (current + 1) % slides.length), 5500)
     return () => window.clearInterval(timer)
   }, [slide])
+  useEffect(() => {
+    const updateHeader = () => setHeaderScrolled(window.scrollY > 36)
+    updateHeader()
+    window.addEventListener('scroll', updateHeader, { passive: true })
+    return () => window.removeEventListener('scroll', updateHeader)
+  }, [])
   const categories: { key: Category | 'all'; label: string; icon: typeof Compass }[] = [
     { key: 'all', label: t.all, icon: Compass }, { key: 'nature', label: t.nature, icon: Trees },
     { key: 'history', label: t.history, icon: Landmark }, { key: 'culture', label: t.culture, icon: Palette },
@@ -92,7 +99,7 @@ export default function App() {
   const slideNames = [places[0].name[lang], rtl ? 'چشم‌انداز تالش' : 'Talesh landscape', places[1].name[lang]]
   return <ConfigProvider direction={rtl ? 'rtl' : 'ltr'} theme={{ algorithm: dark ? theme.darkAlgorithm : theme.defaultAlgorithm, token: { colorPrimary: '#176b52', borderRadius: 12, fontFamily: 'inherit' } }}>
     <div className="site" id="home">
-      <header className="header">
+      <header className={'header' + (headerScrolled ? ' header-scrolled' : '')}>
         <div className="header-inner flex items-center">
           <a className="brand" href="#home" onClick={e => { e.preventDefault(); navigate('home') }}><Mark/><span><strong>{t.brand}</strong><small>{t.tagline}</small></span></a>
           <nav className="desktop-nav" aria-label={t.menu}>
