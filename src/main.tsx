@@ -29,9 +29,9 @@ const photoCredits: Record<string, { author: string; license: string }> = {
   'Gilan - Talesh - panoramio.jpg': { author: 'Alireza Javaheri', license: 'by/3.0' },
 }
 const slides = [
-  { image: assetPath('/images/hill13.jpg'), place: 'subatan', credit: 'Moh.m (13).jpg' },
-  { image: assetPath('/images/talesh.jpg'), place: 'talesh', credit: 'Alireza Javaheri' },
   { image: assetPath('/images/gisoom-green.jpg'), place: 'gisoom', credit: 'Far-gh' },
+  { image: assetPath('/images/talesh.jpg'), place: 'talesh', credit: 'Alireza Javaheri' },
+  { image: assetPath('/images/hill13.jpg'), place: 'subatan', credit: 'Moh.m (13).jpg' },
 ]
 function Mark() {
   return <span className="brand-mark" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><path d="M5 31 17 13l8 12 5-8 13 19M8 35c9-4 19-4 32 1M13 29l5-7 5 6" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/><circle cx="34" cy="10" r="3" fill="currentColor"/></svg></span>
@@ -96,7 +96,7 @@ export default function App() {
   }
   function step(n: number) { setSlide(s => (s + n + slides.length) % slides.length) }
   const heroMap = slides[slide].place === 'talesh' ? 'Talesh Gilan Iran' : places.find(p => p.id === slides[slide].place)?.map ?? 'Talesh Iran'
-  const slideNames = [places[0].name[lang], rtl ? 'چشم‌انداز تالش' : 'Talesh landscape', places[1].name[lang]]
+  const slideNames = [places[1].name[lang], rtl ? 'چشم‌انداز تالش' : 'Talesh landscape', places[0].name[lang]]
   return <ConfigProvider direction={rtl ? 'rtl' : 'ltr'} theme={{ algorithm: dark ? theme.darkAlgorithm : theme.defaultAlgorithm, token: { colorPrimary: '#176b52', borderRadius: 12, fontFamily: 'inherit' } }}>
     <div className="site" id="home">
       <header className={'header' + (headerScrolled ? ' header-scrolled' : '')}>
