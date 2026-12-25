@@ -50,9 +50,10 @@ export function WeatherBadge({lang}:{lang:Lang}) {
     const controller=new AbortController()
     async function refresh() {
       try {
-        const r=await fetch('/api/weather',{signal:controller.signal})
+        const r=await fetch('https://api.open-meteo.com/v1/forecast?latitude=37.8&longitude=48.9&current=temperature_2m,weather_code,is_day&timezone=Asia%2FTehran',{signal:controller.signal})
         if (!r.ok) throw Error()
-        const d=await r.json()
+        const payload=await r.json()
+        const d=payload?.current
         if (typeof d?.temperature_2m!=='number' || typeof d?.weather_code!=='number') throw Error()
         if (active) {setWeather({temp:Math.round(d.temperature_2m),code:d.weather_code,day:d.is_day===1});setFailed(false)}
       } catch {if(active) {setFailed(true);setWeather(null)}}

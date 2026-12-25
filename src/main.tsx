@@ -155,8 +155,8 @@ export default function App() {
           <img src={assetPath('/images/lisar-castle-real.jpg')} alt={places[2].name[lang]} loading="lazy"/>
           <div><div className="eyebrow section-eyebrow"><span className="tiny-line"/>{t.history}</div><h2>{t.historyTitle}</h2><p>{t.historyText}</p>
             <p>{rtl ? 'هشتپر در سده نوزدهم محل اقامت خان‌های کرگان‌رود بود. در دوره رضاشاه، با شکل‌گیری تقسیمات اداری تازه، هشتپر به مرکز شهرستان طوالش تبدیل شد.' : 'In the 19th century, Hashtpar was the residence of the Karganrud khans. During Reza Shah’s reign, it became the administrative centre of Talesh county.'}</p>
-            <a className="detail-link" href="https://www.iranicaonline.org/articles/hastpar/" target="_blank" rel="noreferrer">{rtl ? 'منبع تاریخچه' : 'Historical source'} <ArrowUpRight size={15}/></a>
-            <button className="outline-btn story-btn" onClick={() => navigate('explore', 'history')}><Landmark size={17}/>{t.history}<Arrow size={16}/></button></div>
+            <div className="story-actions"><a className="detail-link" href="https://www.iranicaonline.org/articles/hastpar/" target="_blank" rel="noreferrer">{rtl ? 'منبع تاریخچه' : 'Historical source'} <ArrowUpRight size={15}/></a>
+            <button className="outline-btn story-btn" onClick={() => navigate('explore', 'history')}><Landmark size={17}/>{t.history}<Arrow size={16}/></button></div></div>
         </section>
         <section className="culture-section section-shell" id="culture">
           <div className="eyebrow section-eyebrow"><span className="tiny-line"/>{t.culture}</div>
