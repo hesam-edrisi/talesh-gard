@@ -140,7 +140,7 @@ export default function App() {
           <div className="cards grid">
             {places.filter(p => filter === 'all' || p.category === filter).map(p => <article className="place-card" key={p.id}>
               <button className="card-image" onClick={() => setSelected(p)} aria-label={p.name[lang]}><img src={p.image} alt={p.name[lang]} loading="lazy"/><span className="category-tag">{categories.find(c => c.key === p.category)?.label}</span></button>
-              <div className="card-body"><h3>{p.name[lang]}</h3><p>{p.description[lang]}</p><div className="card-actions"><button className="detail-link" onClick={() => setSelected(p)}>{t.details}<Arrow size={16}/></button>{p.map && <MapAction destination={p.map} lang={lang}/>}</div></div>
+              <div className="card-body"><h3>{p.name[lang]}</h3><p>{p.description[lang]}</p><div className="card-actions"><button className="detail-link" onClick={() => setSelected(p)}>{p.map ? t.details : rtl ? 'جزئیات' : 'Details'}<Arrow size={16}/></button>{p.map && <MapAction destination={p.map} lang={lang}/>}</div></div>
             </article>)}
           </div>
         </section>

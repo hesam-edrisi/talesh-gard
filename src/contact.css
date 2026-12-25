@@ -126,3 +126,5 @@ html[lang=en] .calendar-grid{direction:ltr}
 .calendar-footer .calendar-trigger:hover{background:#12563f;border-color:#12563f;color:white}
 @media(max-width:520px){.calendar-footer{align-items:flex-start;flex-direction:column;gap:10px}.calendar-footer .calendar-trigger{min-height:42px}}
 @media(prefers-reduced-motion:reduce){.map-action{transition:none}.map-action:hover{transform:none}}
+.story .detail-link{display:inline-flex;align-items:center;gap:8px;margin:8px 12px 12px 0;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--green);font-weight:700}
+.story .detail-link:hover{background:var(--soft);border-color:var(--green)}
